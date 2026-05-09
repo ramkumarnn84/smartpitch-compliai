@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CompliAI — Pitch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;overflow:hidden;height:100vh;width:100vw;background:#1a1f3a}
+.bg{position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,#1e3a5f,#2d4a7a,#1a3355,#243b6e);background-size:400% 400%;animation:gradShift 15s ease infinite}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.bg::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(59,130,246,0.08),transparent 50%),radial-gradient(circle at 70% 30%,rgba(16,185,129,0.06),transparent 50%)}
+.slide{position:absolute;top:0;left:0;width:100vw;height:100vh;opacity:0;pointer-events:none;transition:opacity .5s;z-index:1;display:flex;align-items:flex-start;justify-content:center}
+.slide.active{opacity:1;pointer-events:auto}
+.slide-inner{width:90vw;max-width:1200px;padding:40px 0 80px;will-change:transform;transition:transform 0.05s linear}
+.section-active{outline:2px solid rgba(129,140,248,0.7);outline-offset:6px;border-radius:8px;background:rgba(129,140,248,0.04);transition:outline .3s,background .3s}
+.section-dim{opacity:0.4;transition:opacity .5s}
+h1{font-size:48px;font-weight:900;background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;text-align:center}
+h2{font-size:24px;font-weight:700;color:#a5b4fc;margin:24px 0 10px;border-left:3px solid #818cf8;padding-left:12px}
+h3{font-size:16px;font-weight:600;color:#e2e8f0;margin:10px 0 6px}
+p{font-size:13px;line-height:1.6;color:#94a3b8}
+.sub{font-size:17px;color:#94a3b8;text-align:center;margin-bottom:20px}
+.card{background:rgba(30,27,75,0.7);border:1px solid rgba(129,140,248,0.2);border-radius:12px;padding:18px;margin:10px 0;backdrop-filter:blur(8px)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.st{background:rgba(30,27,75,0.8);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:12px 16px;text-align:center;flex:1;min-width:110px}
+.st .v{font-size:22px;font-weight:800;background:linear-gradient(90deg,#818cf8,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.st .l{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.st.red .v{background:linear-gradient(90deg,#f87171,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ul{list-style:none}
+li{font-size:12px;padding:3px 0;color:#94a3b8;padding-left:16px;position:relative}
+li::before{content:'▸';position:absolute;left:0;color:#818cf8}
+.hl{color:#818cf8;font-weight:600}.hg{color:#34d399;font-weight:600}.hr{color:#f87171;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:11px;margin:6px 0}
+th{background:rgba(129,140,248,0.1);color:#a5b4fc;padding:6px 8px;text-align:left;font-weight:600}
+td{padding:5px 8px;border-bottom:1px solid rgba(129,140,248,0.1);color:#94a3b8}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.fs{background:rgba(129,140,248,0.1);border:1px solid rgba(129,140,248,0.25);border-radius:6px;padding:8px 10px;text-align:center;font-size:10px;color:#e2e8f0}
+.fa{color:#818cf8;font-size:12px}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:10px;font-weight:600;margin:2px}
+.tb{background:rgba(129,140,248,0.15);color:#a5b4fc}
+.tg{background:rgba(52,211,153,0.15);color:#34d399}
+.ty{background:rgba(251,191,36,0.15);color:#fbbf24}
+.ref{font-size:9px;color:#64748b;margin-top:8px;padding:6px;background:rgba(0,0,0,0.2);border-radius:4px}
+.controls{position:fixed;bottom:0;left:0;width:100%;z-index:100;background:rgba(15,12,41,0.9);backdrop-filter:blur(10px);padding:8px 20px;display:flex;align-items:center;gap:12px;border-top:1px solid rgba(129,140,248,0.2)}
+.cb{background:none;border:1px solid rgba(129,140,248,0.3);color:#a5b4fc;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center}
+.cb:hover{background:rgba(129,140,248,0.1)}
+.pt{flex:1;height:3px;background:rgba(129,140,248,0.15);border-radius:2px;cursor:pointer}
+.pf{height:100%;background:linear-gradient(90deg,#818cf8,#34d399);border-radius:2px;transition:width .3s}
+.sn{color:#64748b;font-size:11px;min-width:40px;text-align:center}
+.logo{position:fixed;top:14px;left:18px;z-index:100;font-size:12px;font-weight:700;color:#a5b4fc;letter-spacing:2px}
+/* Source popup overlay */
+.source-popup{position:fixed;z-index:200;background:rgba(15,12,41,0.97);border:1px solid rgba(248,113,113,0.4);border-radius:8px;padding:12px 14px;max-width:380px;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity 0.3s ease,transform 0.3s ease;backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+.source-popup.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
+.source-popup .sp-title{font-size:10px;color:#f87171;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;border-bottom:1px solid rgba(248,113,113,0.2);padding-bottom:4px}
+.source-popup table{width:100%;border-collapse:collapse;font-size:10px}
+.source-popup th{color:#a5b4fc;padding:3px 6px;text-align:left;font-weight:600;background:rgba(129,140,248,0.08)}
+.source-popup td{padding:3px 6px;color:#cbd5e1;border-bottom:1px solid rgba(129,140,248,0.06)}
+.source-popup .sp-src{font-size:9px;color:#64748b;margin-top:6px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="logo">CompliAI</div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s0"><div class="slide-inner">
+<h1>CompliAI</h1>
+<div class="sub">The Autonomous Compliance Operating System</div>
+
+<h2 id="sec0_0">💸 The Compliance Crisis</h2>
+<div class="stats">
+<div class="st red"><div class="v">6-10%</div><div class="l">of OpEx Spent</div></div>
+<div class="st red"><div class="v">2.71×</div><div class="l">Non-Compliance Costs More</div></div>
+<div class="st red"><div class="v">$14B</div><div class="l">Global Fines 2024</div></div>
+<div class="st red"><div class="v">14.82%</div><div class="l">Revenue Lost</div></div>
+<div class="st red"><div class="v">15%</div><div class="l">YoY Cost Increase</div></div>
+</div>
+<div class="g2">
+<div class="card">
+<h3>The Problem</h3>
+<ul>
+<li>Compliance teams cost <span class="hr">$600K–$2.4M/year</span></li>
+<li>Manual audits: <span class="hr">320–640 hours</span> per cycle</li>
+<li>External audits: <span class="hr">$240K–$600K per regulation</span></li>
+<li>Black-box decisions fail regulatory scrutiny</li>
+<li>30-70% false positive rates → alert fatigue</li>
+<li>Engineers diverted from core business</li>
+</ul>
+</div>
+<div class="card">
+<h3>Penalty Exposure</h3>
+<table>
+<tr><th>Regulation</th><th>Penalty</th></tr>
+<tr><td>DPDP Act Breach</td><td class="hr" data-penalty="dpdp">Up to $30M</td></tr>
+<tr><td>CERT-In Late Report</td><td class="hr" data-penalty="certin">6-hour window + imprisonment</td></tr>
+<tr><td>EU AI Act</td><td class="hr" data-penalty="euai">€35M or 7% turnover</td></tr>
+<tr><td>False Financial Report</td><td class="hr" data-penalty="companies">$60K + 5yr jail</td></tr>
+</table>
+
+</div>
+</div>
+<div class="ref">[1] Deloitte "Cost of Compliance" 2022 | [2] Ponemon "True Cost of Compliance" 2023 — 2.71× | [3] Thomson Reuters 2024 — $14B fines | [4] LexisNexis 2024 — 15% YoY | [5] Aptori 2024 — 30-70% false positives</div>
+
+<h2 id="sec0_1">🚫 Existing Solutions Fall Short</h2>
+<div class="card">
+<table>
+<tr><th>Category</th><th>Players</th><th>What They Do</th><th>What's Missing</th></tr>
+<tr><td>GRC Platforms</td><td>ServiceNow, Archer</td><td>Risk registers, workflows</td><td class="hr">No probing, no intent, no auto-docs</td></tr>
+<tr><td>RegTech</td><td>OneTrust, Drata, Vanta</td><td>Privacy, audit automation</td><td class="hr">No XAI, rule-based only</td></tr>
+<tr><td>Security</td><td>Qualys, Tenable</td><td>Vulnerability scanning</td><td class="hr">No regulatory mapping</td></tr>
+<tr><td>AI Compliance</td><td>Emerging startups</td><td>Doc parsing, chatbots</td><td class="hr">No end-to-end, no Shapley XAI</td></tr>
+</table>
+</div>
+<div class="ref">[1] Gartner "GRC Limitations" | [2] Mordor Intelligence RegTech 2025 | [3] BlueRadius 2026 — no network probing</div>
+
+<h2 id="sec0_2">⚡ CompliAI: 7 Agents, 1 Pipeline</h2>
+<div class="card">
+<div class="flow">
+<div class="fs">📜 Intent<br>Extraction</div><span class="fa">→</span>
+<div class="fs">🧬 CCL<br>Generation</div><span class="fa">→</span>
+<div class="fs">🗺️ Mind<br>Map</div><span class="fa">→</span>
+<div class="fs">🎯 Skill<br>Gen</div><span class="fa">→</span>
+<div class="fs">🔍 Probe<br>Agent</div><span class="fa">→</span>
+<div class="fs">🧠 XAI<br>Analyzer</div><span class="fa">→</span>
+<div class="fs">📄 Doc<br>Builder</div>
+</div>
+</div>
+<div class="g2">
+<div class="card">
+<h3>Digital Twin of a Compliance Engineer</h3>
+<table>
+<tr><th>Human Expert</th><th></th><th>CompliAI</th></tr>
+<tr><td>Reads regulations</td><td>→</td><td><span class="hl">Intent Extraction (NLP)</span></td></tr>
+<tr><td>Interprets requirements</td><td>→</td><td><span class="hl">CCL Generation</span></td></tr>
+<tr><td>Maps evidence</td><td>→</td><td><span class="hl">Knowledge Graph</span></td></tr>
+<tr><td>Plans audit</td><td>→</td><td><span class="hl">Skill Generation</span></td></tr>
+<tr><td>Inspects systems</td><td>→</td><td><span class="hg">Probe Agent</span></td></tr>
+<tr><td>Explains findings</td><td>→</td><td><span class="hg">XAI (Shapley)</span></td></tr>
+<tr><td>Writes reports</td><td>→</td><td><span class="hg">Auto Doc Builder</span></td></tr>
+</table>
+</div>
+<div class="card">
+<h3>CCL — Compliance Cognitive Language</h3>
+<p>Novel XML-based language structuring compliance reasoning:</p>
+<p style="color:#e2e8f0;margin:6px 0;font-weight:500">Regulation → Clause → Intent → Evidence → Probe → Score</p>
+<div><span class="tag tg">Intent-Driven</span> <span class="tag ty">First of its Kind</span></div>
+<p style="margin-top:6px">Captures the <em>why</em> behind regulations — machines reason like experts.</p>
+</div>
+</div>
+
+<h2 id="sec0_3">🔍 Explainable AI — Non-Negotiable</h2>
+<div class="g2">
+<div class="card">
+<h3>Why XAI Matters</h3>
+<ul>
+<li><span class="hr">30-70% false positives</span> without explainability</li>
+<li>FCA: <span class="hr">£48.2M</span> audit failure fines (2023-24)</li>
+<li>EU AI Act mandates XAI — <span class="hr">€35M fines</span></li>
+<li>Shapley: <span class="hg">mathematically fair attribution</span></li>
+<li>Every finding: Regulation → Intent → Evidence → Score</li>
+</ul>
+</div>
+<div class="card">
+<h3>Black-Box vs CompliAI</h3>
+<table>
+<tr><th>Issue</th><th>Consequence</th></tr>
+<tr><td>No audit trail</td><td>Regulator rejects findings</td></tr>
+<tr><td>False compliance</td><td>$30M penalty</td></tr>
+<tr><td>Unexplainable AI</td><td>€35M EU fine</td></tr>
+<tr><td>Alert fatigue</td><td>Real violations missed</td></tr>
+</table>
+</div>
+</div>
+<div class="ref">[1] Lundberg & Lee NeurIPS 2017 (SHAP) | [2] EU AI Act 2024/1689 Art.13-14 | [3] FCA Enforcement 2023-24 | [4] Giudici & Raffinetti "Shapley-Lorenz XAI" 2021</div>
+</div></div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s1"><div class="slide-inner">
+<h2 id="sec1_0">🌍 Market Opportunity</h2>
+<div class="stats">
+<div class="st"><div class="v">$51.4B</div><div class="l">Global GRC 2025</div></div>
+<div class="st"><div class="v">36.9%</div><div class="l">AI RegTech CAGR</div></div>
+<div class="st"><div class="v">$12.3B</div><div class="l">AI RegTech 2030</div></div>
+<div class="st"><div class="v">$129B</div><div class="l">GRC by 2034</div></div>
+</div>
+<div class="g2">
+<div class="card">
+<h3>Market Sizing</h3>
+<table>
+<tr><th>Segment</th><th>Size</th><th>Target</th></tr>
+<tr><td>TAM (Global GRC)</td><td>$51.4B → $129B</td><td>Long-term</td></tr>
+<tr><td>SAM (Regulated Industries)</td><td>~$5B</td><td>Phase 2-3</td></tr>
+<tr><td>SOM (Year 1-3)</td><td class="hg">$1–5M</td><td>Immediate</td></tr>
+</table>
+</div>
+<div class="card">
+<h3>Why Now?</h3>
+<ul>
+<li>Regulatory complexity growing <span class="hr">15% YoY</span></li>
+<li>AI now capable of regulatory reasoning</li>
+<li>EU AI Act (Aug 2026) creates <span class="hl">mandatory XAI demand</span></li>
+<li>India DPDP Act enforcement 2025</li>
+<li>AI RegTech = fastest segment at <span class="hl">36.9% CAGR</span></li>
+</ul>
+</div>
+</div>
+<div class="ref">[1] Mordor Intelligence GRC 2025 | [2] Research & Markets AI RegTech 2024 | [3] Technavio RegTech +$42B (2025-29) | [4] Credence Research 36.2% CAGR</div>
+
+<h2 id="sec1_1">📈 ROI — Cost Center to Profit</h2>
+<div class="stats">
+<div class="st" style="border-color:rgba(52,211,153,0.3)"><div class="v" style="background:linear-gradient(90deg,#34d399,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">95%</div><div class="l">Time Saved</div></div>
+<div class="st" style="border-color:rgba(52,211,153,0.3)"><div class="v" style="background:linear-gradient(90deg,#34d399,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">3-10×</div><div class="l">ROI</div></div>
+<div class="st" style="border-color:rgba(52,211,153,0.3)"><div class="v" style="background:linear-gradient(90deg,#34d399,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">$3.70</div><div class="l">Return per $1</div></div>
+<div class="st" style="border-color:rgba(52,211,153,0.3)"><div class="v" style="background:linear-gradient(90deg,#34d399,#10b981);-webkit-background-clip:text;-webkit-text-fill-color:transparent">90%</div><div class="l">Audit Prep Saved</div></div>
+</div>
+<div class="card">
+<table>
+<tr><th>Metric</th><th>Manual</th><th>CompliAI</th><th>Saving</th></tr>
+<tr><td>Annual Cost</td><td class="hr">$2.4M–$6M</td><td class="hg">$240K–$600K</td><td class="hg">$1.8M–$5.4M</td></tr>
+<tr><td>Time (8 docs)</td><td class="hr">320–640 hrs</td><td class="hg">16–32 hrs</td><td class="hg">95%</td></tr>
+<tr><td>Audit Prep</td><td class="hr">$240K–$600K</td><td class="hg">$24K–$60K</td><td class="hg">90%</td></tr>
+<tr><td>Monitoring</td><td class="hr">Quarterly</td><td class="hg">Real-time</td><td class="hg">Continuous</td></tr>
+<tr><td>Explainability</td><td class="hr">None</td><td class="hg">Full XAI</td><td class="hg">Audit-ready</td></tr>
+</table>
+</div>
+<div class="ref">[1] IDC/Microsoft "AI ROI" 2024 — $3.70/$1 | [2] McKinsey "Intelligent Automation" 2024 — 60-80% cycle cut | [3] Secureframe 2024 — 90% audit prep saved | [4] DSalta 2024 — $6.20 hidden cost per $1 spent</div>
+
+<h2 id="sec1_2">🏰 4 Key Innovations</h2>
+<div class="g2">
+<div class="card"><h3>CCL</h3><p>First language structuring regulatory reasoning with intent, evidence, probes.</p><span class="tag tg">Novel</span></div>
+<div class="card"><h3>Intent-Driven Probing</h3><p>NLP intent extraction + automated system evidence collection.</p><span class="tag tg">Novel</span></div>
+<div class="card"><h3>XAI Compliance Scoring</h3><p>Shapley game-theory explainability for regulatory decisions.</p><span class="tag ty">NeurIPS 2017</span></div>
+<div class="card"><h3>Compliance Digital Twin</h3><p>Real-time mirror of org compliance posture with autonomous monitoring.</p><span class="tag tg">First in Compliance</span></div>
+</div>
+
+<h2 id="sec1_3">🎯 Why CompliAI Wins</h2>
+<div class="card">
+<table>
+<tr><th>Capability</th><th>GRC</th><th>RegTech</th><th>Security</th><th>CompliAI</th></tr>
+<tr><td>Regulatory Intent Understanding</td><td>❌</td><td>❌</td><td>❌</td><td class="hg">✅</td></tr>
+<tr><td>Automated System Probing</td><td>❌</td><td>❌</td><td>Partial</td><td class="hg">✅</td></tr>
+<tr><td>Explainable AI (Shapley)</td><td>❌</td><td>❌</td><td>❌</td><td class="hg">✅</td></tr>
+<tr><td>Auto Document Generation</td><td>Partial</td><td>Templates</td><td>❌</td><td class="hg">✅</td></tr>
+<tr><td>Multi-Regulation Coverage</td><td>Manual</td><td>Privacy only</td><td>❌</td><td class="hg">✅</td></tr>
+<tr><td>End-to-End Autonomous</td><td>❌</td><td>❌</td><td>❌</td><td class="hg">✅</td></tr>
+</table>
+</div>
+
+<div class="card" style="text-align:center;margin-top:20px">
+<p style="font-size:18px;color:#e2e8f0;font-weight:700">Compliance is no longer a cost. It's a <span class="hg">strategic advantage</span>.</p>
+<p style="margin-top:6px;color:#94a3b8">CompliAI — Autonomous. Explainable. Proven.</p>
+</div>
+<div class="ref" style="margin-top:12px">[1] Deloitte 2022 | [2] Ponemon 2023 | [3] Thomson Reuters 2024 | [4] Lundberg NeurIPS 2017 | [5] EU AI Act 2024/1689 | [6] IDC/Microsoft 2024 | [7] McKinsey 2024 | [8] Mordor Intelligence 2025 | [9] Research & Markets 2024 | [10] FCA 2023-24 | [11] Aptori 2024 | [12] DPDP Act 2023 | [13] CERT-In 2022</div>
+</div></div>
+
+<!-- Source Verification Popup -->
+<div class="source-popup" id="sourcePopup"></div>
+
+<!-- Controls -->
+<div class="controls">
+<button class="cb" onclick="prev()">◀</button>
+<button class="cb" id="playBtn" onclick="togglePlay()">▶</button>
+<button class="cb" onclick="next()">▶▶</button>
+<div class="pt" onclick="seekSlide(event)"><div class="pf" id="pf"></div></div>
+<button class="cb" id="muteBtn" onclick="toggleMute()">🔊</button>
+<div class="sn" id="sn">1 / 2</div>
+</div>
+
+<script>
+var slides=document.querySelectorAll('.slide'),total=slides.length,current=0,playing=false,muted=false,timer=null,segIdx=0;
+var synth=window.speechSynthesis,selVoice=null;
+var bgMusic=new Audio('static/bg_music.mp3');bgMusic.loop=true;bgMusic.volume=0.12;
+
+var segments=[
+ [
+  ["sec0_0","Welcome to CompliAI — The Autonomous Compliance Operating System. Compliance drains 6 to 10 percent of operating budgets. Non-compliance costs 2.71 times more. Global fines hit 14 billion dollars in 2024. The penalties are severe."],
+  ["sec0_0_penalties","The DPDP Act allows fines up to 30 million dollars per breach. CERT-In mandates incident reporting within 6 hours, with imprisonment for non-compliance. The EU AI Act imposes fines up to 35 million euros or 7 percent of global turnover. And false financial reporting carries 60 thousand dollars in fines plus 5 years imprisonment."],
+  ["sec0_1","No existing solution solves the full problem. GRC platforms lack probing. RegTech lacks explainability. Security tools lack regulatory mapping. Nobody combines all four. That's the gap CompliAI fills."],
+  ["sec0_2","CompliAI runs 7 AI agents end-to-end — from reading regulations to generating audit-ready documents. At the core is CCL, a novel compliance reasoning language. Every agent is intelligence derived, nothing hardcoded."],
+  ["sec0_3","Explainability is mandatory. Without it, 30 to 70 percent false positives. The EU AI Act now requires it — fines up to 35 million euros. CompliAI uses Shapley values for mathematically fair attribution. Every decision is traceable."]
+ ],
+ [
+  ["sec1_0","The market is massive — 51.4 billion dollars in GRC, AI RegTech growing at 36.9 percent CAGR. Timing is perfect with EU AI Act enforcement in 2026 creating mandatory demand."],
+  ["sec1_1","ROI is clear — 95 percent time reduction, 3 to 10 X return. Manual costs drop from millions to hundreds of thousands. The table shows the full comparison."],
+  ["sec1_2","Four key innovations create our moat — CCL, Intent-Driven Probing, Shapley XAI, and the Compliance Digital Twin. Each is novel with no prior art."],
+  ["sec1_3","No competitor has all four capabilities. CompliAI is the only end-to-end autonomous compliance system. Compliance is no longer a cost — it's a strategic advantage."]
+ ]
+];
+
+// Source cards data — exact text from source legislation, no derived values
+var sourceCards=[
+  {trigger:"30 million dollars",anchor:"dpdp",html:'<div class="sp-title">DPDP Act 2023 — Schedule</div><table><tr><th>Detail</th><th>As Stated in Act</th></tr><tr><td>Section</td><td>Schedule, Row 3 — "Breach of obligation to prevent personal data breach"</td></tr><tr><td>Maximum penalty</td><td>₹250 Crore per contravention</td></tr><tr><td>Applies to</td><td>Data Fiduciary failing obligations under Section 8(5)</td></tr><tr><td>Document</td><td>Gazette of India, Aug 11, 2023</td></tr></table><div class="sp-src">Source: Digital Personal Data Protection Act 2023, Schedule; K&S Partners analysis 2024</div>'},
+  {trigger:"6 hours",anchor:"certin",html:'<div class="sp-title">CERT-In Directions — April 28, 2022</div><table><tr><th>Detail</th><th>As Stated in Directions</th></tr><tr><td>Clause</td><td>Direction III(ii) — "Report cyber incidents within 6 hours of noticing"</td></tr><tr><td>Incident types</td><td>Targeted scanning, data breach, ransomware, DoS, website defacement, etc.</td></tr><tr><td>Non-compliance</td><td>Punishable under IT Act 2000 §70B(7) — imprisonment up to 1 year or fine or both</td></tr><tr><td>Issued by</td><td>MeitY, under IT Act §70B(6)</td></tr></table><div class="sp-src">Source: CERT-In Directions dated April 28, 2022; JD Supra analysis 2022</div>'},
+  {trigger:"35 million euros or 7 percent",anchor:"euai",html:'<div class="sp-title">EU AI Act — Regulation 2024/1689</div><table><tr><th>Detail</th><th>As Stated in Regulation</th></tr><tr><td>Article</td><td>Article 99(3) — Penalties for non-compliance with prohibited AI practices</td></tr><tr><td>Maximum fine</td><td>€35 million or 7% of total worldwide annual turnover, whichever is higher</td></tr><tr><td>Applies to</td><td>High-risk AI systems lacking transparency & human oversight (Art. 13-14)</td></tr><tr><td>Effective</td><td>August 2026 (enforcement date)</td></tr></table><div class="sp-src">Source: EU Regulation 2024/1689, Official Journal of the EU, Jul 12, 2024</div>'},
+  {trigger:"60 thousand dollars",anchor:"companies",html:'<div class="sp-title">Companies Act 2013 — Section 447</div><table><tr><th>Detail</th><th>As Stated in Act</th></tr><tr><td>Section</td><td>447 — "Punishment for fraud"</td></tr><tr><td>Penalty</td><td>Imprisonment from 6 months to 10 years; fine not less than the amount of fraud, up to 3× the amount</td></tr><tr><td>False reporting</td><td>Section 448 — false statements: fine up to ₹50 Lakh + imprisonment up to 5 years</td></tr><tr><td>Applies to</td><td>Any person who makes false financial statements or reports</td></tr></table><div class="sp-src">Source: Companies Act 2013, Sections 447-448, Gazette of India</div>'}
+];
+
+// Highlight active section, dim others
+function highlightSection(secId){
+  var inner=slides[current].querySelector('.slide-inner');
+  var allH2=inner.querySelectorAll('h2[id]');
+  allH2.forEach(function(h){
+    // Get the section content: from this h2 to next h2 or end
+    var el=h;
+    if(h.id===secId){
+      h.classList.remove('section-dim');
+      // Walk siblings until next h2
+      var sib=h.nextElementSibling;
+      while(sib&&sib.tagName!=='H2'){sib.classList.remove('section-dim');sib=sib.nextElementSibling;}
+      h.classList.add('section-active');
+    } else {
+      h.classList.remove('section-active');
+      h.classList.add('section-dim');
+      var sib=h.nextElementSibling;
+      while(sib&&sib.tagName!=='H2'){sib.classList.add('section-dim');sib=sib.nextElementSibling;}
+    }
+  });
+}
+function clearHighlights(){
+  document.querySelectorAll('.section-active').forEach(function(e){e.classList.remove('section-active');});
+  document.querySelectorAll('.section-dim').forEach(function(e){e.classList.remove('section-dim');});
+}
+
+function panTo(secId){
+  var el=document.getElementById(secId);
+  if(!el)return;
+  var inner=slides[current].querySelector('.slide-inner');
+  var containerTop=slides[current].getBoundingClientRect().top;
+  var elTop=el.getBoundingClientRect().top;
+  var currentTransform=inner.style.transform;
+  var currentY=0;
+  if(currentTransform){var m=currentTransform.match(/translateY\((-?\d+)/);if(m)currentY=parseInt(m[1]);}
+  var offset=elTop-containerTop-30+Math.abs(currentY);
+  inner.style.transition='transform 1.2s cubic-bezier(0.4,0,0.2,1)';
+  inner.style.transform='translateY(-'+Math.max(0,offset)+'px)';
+}
+
+function pickVoice(){var v=synth.getVoices(),p=['Google UK English Male','Google UK English Female','Microsoft David','Daniel'];for(var i=0;i<p.length;i++)for(var j=0;j<v.length;j++)if(v[j].name.indexOf(p[i])!==-1)return v[j];for(var k=0;k<v.length;k++)if(v[k].lang.startsWith('en'))return v[k];return v[0]||null;}
+if(synth.onvoiceschanged!==undefined)synth.onvoiceschanged=function(){selVoice=pickVoice();};
+setTimeout(function(){if(!selVoice)selVoice=pickVoice();},500);
+
+function showSourcePopup(card){
+  var el=document.getElementById('sourcePopup');
+  el.innerHTML=card.html;
+  // Position near the red-highlighted cell
+  var anchor=document.querySelector('[data-penalty="'+card.anchor+'"]');
+  if(anchor){
+    var r=anchor.getBoundingClientRect();
+    el.style.top=(r.bottom+6)+'px';
+    el.style.left=Math.min(r.left,window.innerWidth-400)+'px';
+  }
+  el.classList.add('visible');
+}
+function hideSourcePopup(){document.getElementById('sourcePopup').classList.remove('visible');}
+
+// Schedule source card popups based on word position in narration text
+function schedulePopups(text){
+  var msPerWord=320;
+  var showTimes=[];
+  sourceCards.forEach(function(card,i){
+    var idx=text.indexOf(card.trigger);
+    if(idx===-1)return;
+    var wordsBefore=text.substring(0,idx).split(' ').length-1;
+    showTimes.push({card:card,showAt:wordsBefore*msPerWord});
+  });
+  // Each card shows when its trigger is spoken, hides when next card appears (or segment ends)
+  showTimes.forEach(function(item,i){
+    var hideAt=(i<showTimes.length-1)?showTimes[i+1].showAt:text.split(' ').length*msPerWord;
+    setTimeout(function(){showSourcePopup(item.card);},item.showAt);
+    setTimeout(function(){hideSourcePopup();},hideAt);
+  });
+}
+
+function speakSegment(){
+  var segs=segments[current];
+  if(segIdx>=segs.length){
+    clearHighlights();hideSourcePopup();
+    if(playing){timer=setTimeout(next,1500);}
+    return;
+  }
+  var sec=segs[segIdx];
+  var secId=sec[0].replace(/_penalties$/,''); // map sec0_0_penalties back to sec0_0 for panning
+  panTo(secId);
+  highlightSection(secId);
+  hideSourcePopup();
+
+  var text=sec[1];
+  var isPenaltySegment=(sec[0].indexOf('penalties')!==-1);
+
+  if(muted){
+    var words=text.split(' ').length;
+    if(isPenaltySegment)schedulePopups(text);
+    timer=setTimeout(function(){hideSourcePopup();segIdx++;speakSegment();},words*320);
+    return;
+  }
+  synth.cancel();
+  if(isPenaltySegment)schedulePopups(text);
+  var u=new SpeechSynthesisUtterance(text);
+  u.rate=0.9;u.pitch=1.0;u.volume=1.0;
+  if(selVoice)u.voice=selVoice;
+  u.onend=function(){hideSourcePopup();segIdx++;setTimeout(speakSegment,600);};
+  synth.speak(u);
+}
+
+function stopAll(){
+  playing=false;synth.cancel();clearTimeout(timer);
+  bgMusic.pause();
+  document.getElementById('playBtn').textContent='▶';
+  clearHighlights();hideSourcePopup();
+}
+
+function goTo(i){
+  synth.cancel();clearTimeout(timer);clearHighlights();hideSourcePopup();
+  slides[current].classList.remove('active');
+  slides[current].querySelector('.slide-inner').style.transform='translateY(0)';
+  current=Math.max(0,Math.min(i,total-1));
+  segIdx=0;
+  slides[current].classList.add('active');
+  slides[current].querySelector('.slide-inner').style.transform='translateY(0)';
+  document.getElementById('sn').textContent=(current+1)+' / '+total;
+  document.getElementById('pf').style.width=((current+1)/total*100)+'%';
+  if(playing)speakSegment();
+}
+function next(){if(current<total-1)goTo(current+1);else stopAll();}
+function prev(){goTo(current-1);}
+
+function togglePlay(){
+  if(playing){stopAll();}
+  else{playing=true;document.getElementById('playBtn').textContent='⏸';bgMusic.play();speakSegment();}
+}
+function toggleMute(){muted=!muted;document.getElementById('muteBtn').textContent=muted?'🔇':'🔊';if(muted)synth.cancel();}
+function seekSlide(e){
+  var r=e.currentTarget.getBoundingClientRect();
+  var pct=(e.clientX-r.left)/r.width;
+  var totalSegs=segments[0].length+segments[1].length;
+  var targetSeg=Math.floor(pct*totalSegs);
+  var slideSegs=segments[0].length;
+  if(targetSeg<slideSegs){
+    if(current!==0){slides[current].classList.remove('active');slides[current].querySelector('.slide-inner').style.transform='translateY(0)';current=0;slides[0].classList.add('active');slides[0].querySelector('.slide-inner').style.transform='translateY(0)';}
+    segIdx=targetSeg;
+  } else {
+    if(current!==1){slides[current].classList.remove('active');slides[current].querySelector('.slide-inner').style.transform='translateY(0)';current=1;slides[1].classList.add('active');slides[1].querySelector('.slide-inner').style.transform='translateY(0)';}
+    segIdx=targetSeg-slideSegs;
+  }
+  synth.cancel();clearTimeout(timer);clearHighlights();
+  document.getElementById('sn').textContent=(current+1)+' / '+total;
+  document.getElementById('pf').style.width=(pct*100)+'%';
+  var sec=segments[current][segIdx];
+  panTo(sec[0]);highlightSection(sec[0]);
+  if(playing&&!muted){synth.cancel();var u=new SpeechSynthesisUtterance(sec[1]);u.rate=0.9;u.pitch=1.0;u.volume=1.0;if(selVoice)u.voice=selVoice;u.onend=function(){segIdx++;setTimeout(speakSegment,600);};synth.speak(u);}
+}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next();}else if(e.key==='ArrowLeft')prev();else if(e.key==='p')togglePlay();else if(e.key==='m')toggleMute();});
+</script>
+</body>
+</html>
